@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Juniper House - Indigenous Student Resource Centre Virtual Tour</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Explore Juniper House, the Indigenous Student Resource Centre at Memorial University of Newfoundland, through an immersive 360° virtual tour. Discover student spaces, social rooms, Elders spaces, and support services available to Indigenous students.">
+    <meta name="keywords" content="Juniper House, Indigenous Student Resource Centre, Memorial University, MUN, Indigenous students, virtual tour, campus services, 360 tour">
+    <meta name="author" content="Memorial University of Newfoundland">
+    <meta name="theme-color" content="#862633">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Juniper House - Indigenous Student Resource Centre Virtual Tour">
+    <meta property="og:description" content="Explore Juniper House, the Indigenous Student Resource Centre at Memorial University of Newfoundland, through an immersive 360° virtual tour. Discover student spaces, Elders areas, and support services for Indigenous students.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <meta property="og:image" content="images/logo.png">
+    
+    <!-- Tailwind CSS via CDN (kept for utility classes). Note: this may add some parse time. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'university-red': '#862633',
+                        'university-dark': '#1a1a1a',
+                        'university-light': '#f8f9fa',
+                        'university-gold': '#D4AF37',
+                        'university-blue': '#1E3A8A'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.3s ease-out',
+                        'bounce-gentle': 'bounceGentle 2s infinite',
+                        'pulse-slow': 'pulseSlow 3s infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        bounceGentle: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' }
+                        },
+                        pulseSlow: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.7' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Resource Hints -->
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="//unpkg.com">
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <!-- Font Awesome (non-blocking) -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"></noscript>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    
+    <!-- Critical CSS (external) to avoid render-blocking -->
+    <link rel="preload" href="styles/critical.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="styles/critical.css"></noscript>
+    <!-- Main styles -->
+    <link rel="preload" href="styles/main.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="styles/main.css"></noscript>
+    <!-- Components/styles split -->
+    <link rel="preload" href="styles/components.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="styles/components.css"></noscript>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="vendor/marzipano.js" as="script" crossorigin>
+    <link rel="preload" href="data.js" as="script" crossorigin>
+    <link rel="preload" href="core/feature-detection.js" as="script" crossorigin>
+    <link rel="preload" href="core/resource-loader.js" as="script" crossorigin>
+    <link rel="preload" href="core/enhanced-features.js" as="script" crossorigin>
+    <link rel="preload" href="core/audio-system.js" as="script" crossorigin>
+    <link rel="preload" href="core/scene-manager.js" as="script" crossorigin>
+    <link rel="preload" href="core/ui-manager.js" as="script" crossorigin>
+    <link rel="preload" href="core/marzipano-viewer.js" as="script" crossorigin>
+    <link rel="preload" href="core/app-init.js" as="script" crossorigin>
+    
+    <!-- Flowbite (Tailwind UI) - loaded non-blocking only if needed -->
+    <link rel="preload" href="https://unpkg.com/flowbite@2.5.1/dist/flowbite.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://unpkg.com/flowbite@2.5.1/dist/flowbite.min.css" rel="stylesheet"></noscript>
+    
+    
+</head>
+<body class="bg-university-dark text-white font-sans">
+    <script>
+      // Allow tiny per-area entry pages to set INITIAL_AREA before index.js runs
+      // e.g., a /juniper_house/index.html that sets window.INITIAL_AREA = 'juniper_house'; then includes this index.html body via redirect or server include.
+      window.INITIAL_AREA = window.INITIAL_AREA || null;
+    </script>
+    <!-- Enhanced Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="absolute top-4 right-4 z-10">
+            <button id="splashVolumeBtn" class="control-btn" title="Toggle Audio" aria-label="Toggle audio">
+                <i class="fas fa-volume-up"></i>
+            </button>
+        </div>
+        <div class="splash-logo">
+            <img src="./images/logo.png" alt="Juniper House Logo" width="128" height="128" loading="eager" decoding="async" fetchpriority="high">
+        </div>
+        <h1 class="splash-title">Juniper House Virtual Tour</h1>
+        
+        <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+        
+        <div class="splash-loading">
+            <div class="splash-spinner"></div>
+            <span id="loadingText">Loading your virtual experience...</span>
+        </div>
+        
+        <button id="exploreBtn" class="explore-btn" style="display: none;">
+            <i class="fas fa-play"></i>
+            <span>Start Your Journey</span>
+        </button>
+        <!-- Social media links -->
+        <div class="splash-social">
+            <a href="https://www.facebook.com/ISRCMemorial" target="_blank" rel="noopener noreferrer" title="Facebook: Juniper House Indigenous Student Resource Centre" aria-label="Open Juniper House Indigenous Student Resource Centre Facebook page">
+                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                <span>Facebook</span>
+            <a href="https://www.instagram.com/isrcmun/" target="_blank" rel="noopener noreferrer" title="Instagram: Juniper House Indigenous Student Resource Centre" aria-label="Open Juniper House Indigenous Student Resource Centre Instagram page">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+                <span>Instagram</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Enhanced Loading Spinner -->
+    <div id="loadingSpinner" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-lg p-8 flex flex-col items-center">
+            <div class="w-12 h-12 border-4 border-white border-opacity-30 border-t-white rounded-full animate-spin mb-4"></div>
+            <p class="text-white text-lg">Loading 3D View...</p>
+        </div>
+    </div>
+
+    <!-- Enhanced Error Message -->
+    <div id="errorMessage" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-lg p-8 max-w-md mx-4">
+            <div class="text-center">
+                <i class="fas fa-exclamation-triangle text-red-400 text-4xl mb-4"></i>
+                <h3 class="text-xl font-semibold mb-2">Oops! Something went wrong</h3>
+                <p id="errorText" class="text-gray-300 mb-4">
+                    Unable to load panoramic data. Please check your files and make sure data.js and Marzipano files are in the correct location.
+                </p>
+                <button onclick="location.reload()" class="bg-university-red hover:bg-red-700 text-white px-6 py-2 rounded-lg transition-colors">
+                    Try Again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panorama Container -->
+    <div id="pano" class="absolute inset-0"></div>
+
+    <!-- Enhanced Top Navigation -->
+    <div class="top-nav">
+        <button id="menuBtn" class="control-btn" title="Scene Menu" aria-label="Open scene menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="center-controls">
+        </div>
+        <div class="top-right-controls">
+            <button id="volumeBtn" class="control-btn" title="Toggle Audio" aria-label="Toggle audio">
+                <i class="fas fa-volume-up"></i>
+            </button>
+            <button id="autoRotateBtn" class="control-btn" title="Toggle Auto Rotate" aria-label="Toggle auto rotation">
+                <i class="fas fa-play"></i>
+            </button>
+            <button id="fullscreenBtn" class="control-btn" title="Toggle Fullscreen" aria-label="Toggle fullscreen">
+                <i class="fas fa-expand"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Enhanced Bottom Controls -->
+    <div class="bottom-controls">
+        <div class="scene-nav">
+            <button id="prevSceneBtn" class="control-btn" title="Previous Scene" aria-label="Previous scene">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <span id="sceneCounter" class="scene-counter">0 / 0</span>
+            <button id="nextSceneBtn" class="control-btn" title="Next Scene" aria-label="Next scene">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="flex-1"></div>
+        <button id="viewUpBtn" class="control-btn" title="Look Up" aria-label="Look up">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+        <button id="viewDownBtn" class="control-btn" title="Look Down" aria-label="Look down">
+            <i class="fas fa-chevron-down"></i>
+        </button>
+        <button id="viewLeftBtn" class="control-btn" title="Look Left" aria-label="Look left">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="viewRightBtn" class="control-btn" title="Look Right" aria-label="Look right">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <button id="zoomInBtn" class="control-btn" title="Zoom In" aria-label="Zoom in">
+            <i class="fas fa-plus"></i>
+        </button>
+        <button id="zoomOutBtn" class="control-btn" title="Zoom Out" aria-label="Zoom out">
+            <i class="fas fa-minus"></i>
+        </button>
+    </div>
+
+    <!-- Enhanced Scene List Modal -->
+    <div id="sceneListModal" class="scene-list-modal">
+        <div class="scene-list-content">
+            <div class="scene-list-header">
+                <h5>Choose Your Destination</h5>
+                <button id="closeSceneList" class="control-btn" aria-label="Close scene list">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="sceneListBody" class="scene-list-body"></div>
+        </div>
+    </div>
+
+    <!-- Tutorial System -->
+    <div id="tutorialOverlay" class="tutorial-overlay">
+        <div class="tutorial-modal">
+            <div id="tutorialStep1" class="tutorial-step active">
+                <div class="tutorial-icon">
+                    <i class="fas fa-compass"></i>
+                </div>
+                <h3 class="tutorial-title">Welcome to Your Virtual Tour!</h3>
+                <p class="tutorial-description">
+                    Let’s get you started with exploring Juniper House, the Indigenous Student Resource Centre at Memorial University. I’ll guide you through the key features in just a few steps.
+                </p>
+                <div class="tutorial-progress">
+                    <div class="tutorial-dot active"></div>
+                    <div class="tutorial-dot"></div>
+                    <div class="tutorial-dot"></div>
+                    <div class="tutorial-dot"></div>
+                </div>
+                <div class="tutorial-buttons">
+                    <button class="tutorial-btn secondary" onclick="closeTutorial()">Skip</button>
+                    <button class="tutorial-btn primary" onclick="nextTutorialStep()">Next</button>
+                </div>
+            </div>
+            
+            <div id="tutorialStep2" class="tutorial-step">
+                <div class="tutorial-icon">
+                    <i class="fa-solid fa-circle"></i>
+                </div>
+                <h3 class="tutorial-title">Navigate Between Areas</h3>
+                <p class="tutorial-description">
+                    Use the circular markers on the floor to move between connected spaces within Juniper House, including study areas, social rooms, staff offices, and support spaces.
+                </p>
+                <div class="tutorial-progress">
+                    <div class="tutorial-dot"></div>
+                    <div class="tutorial-dot active"></div>
+                    <div class="tutorial-dot"></div>
+                    <div class="tutorial-dot"></div>
+                </div>
+                <div class="tutorial-buttons">
+                    <button class="tutorial-btn secondary" onclick="prevTutorialStep()">Previous</button>
+                    <button class="tutorial-btn primary" onclick="nextTutorialStep()">Next</button>
+                </div>
+            </div>
+            
+            <div id="tutorialStep3" class="tutorial-step">
+                <div class="tutorial-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <h3 class="tutorial-title">Interactive Hotspots</h3>
+                <p class="tutorial-description">
+                    Look for glowing dots and arrows in the panorama. Click on them to learn more about specific areas or navigate to connected spaces.
+                </p>
+                <div class="tutorial-progress">
+                    <div class="tutorial-dot"></div>
+                    <div class="tutorial-dot"></div>
+                    <div class="tutorial-dot active"></div>
+                    <div class="tutorial-dot"></div>
+                </div>
+                <div class="tutorial-buttons">
+                    <button class="tutorial-btn secondary" onclick="prevTutorialStep()">Previous</button>
+                    <button class="tutorial-btn primary" onclick="nextTutorialStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- New Step 4: Volume -->
+            <div id="tutorialStep4" class="tutorial-step">
+                <div class="tutorial-icon">
+                    <i class="fas fa-volume-up"></i>
+                </div>
+                <h3 class="tutorial-title">Control Volume</h3>
+                <p class="tutorial-description">
+                    Audio narration is off by default. Use the volume button at the top-right to enable or disable voice narration any time.
+                </p>
+                <div class="tutorial-progress"></div>
+                <div class="tutorial-buttons">
+                    <button class="tutorial-btn secondary" onclick="prevTutorialStep()">Previous</button>
+                    <button class="tutorial-btn primary" onclick="nextTutorialStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- New Step 5: Auto Rotate -->
+            <div id="tutorialStep5" class="tutorial-step">
+                <div class="tutorial-icon">
+                    <i class="fas fa-play"></i>
+                </div>
+                <h3 class="tutorial-title">Start Auto Rotate</h3>
+                <p class="tutorial-description">
+                    Sit back and watch the scene rotate automatically. Toggle Auto Rotate using the play button in the top-right controls.
+                </p>
+                <div class="tutorial-progress"></div>
+                <div class="tutorial-buttons">
+                    <button class="tutorial-btn secondary" onclick="prevTutorialStep()">Previous</button>
+                    <button class="tutorial-btn primary" onclick="nextTutorialStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- New Step 6: Fullscreen -->
+            <div id="tutorialStep6" class="tutorial-step">
+                <div class="tutorial-icon">
+                    <i class="fas fa-expand"></i>
+                </div>
+                <h3 class="tutorial-title">Go Fullscreen</h3>
+                <p class="tutorial-description">
+                    For the most immersive experience, switch to fullscreen using the expand button in the top-right controls.
+                </p>
+                <div class="tutorial-progress"></div>
+                <div class="tutorial-buttons">
+                    <button class="tutorial-btn secondary" onclick="prevTutorialStep()">Previous</button>
+                    <button class="tutorial-btn primary" onclick="nextTutorialStep()">Next</button>
+                </div>
+            </div>
+
+            <div id="tutorialStep7" class="tutorial-step">
+                <div class="tutorial-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3 class="tutorial-title">You're All Set!</h3>
+                <p class="tutorial-description">
+                    You can now explore freely! Use the controls at the bottom for movement, or try fullscreen mode for an immersive experience. Enjoy your virtual tour!
+                </p>
+                <div class="tutorial-progress">
+                    <div class="tutorial-dot"></div>
+                    <div class="tutorial-dot"></div>
+                    <div class="tutorial-dot"></div>
+                    <div class="tutorial-dot active"></div>
+                </div>
+                <div class="tutorial-buttons">
+                    <button class="tutorial-btn secondary" onclick="prevTutorialStep()">Previous</button>
+                    <button class="tutorial-btn primary" onclick="finishTutorial()">Finish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Welcome Message -->
+    <div id="welcomeMessage" class="welcome-message-enhanced hidden">
+        <div class="welcome-card">
+            <div class="welcome-header">
+                <div class="welcome-avatar">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div>
+                    <div class="welcome-title">Welcome to Juniper House</div>
+                    <div class="welcome-subtitle">Indigenous Student Resource Centre</div>
+                </div>
+            </div>
+            <div class="welcome-content">
+                <p>
+                    We’re glad you’re here. Juniper House is a welcoming space that supports Indigenous students through community,
+                    cultural connection, and academic resources. Use the menu button to move between rooms, or click on interactive
+                    hotspots to learn more about each space and the services available to you.
+                </p>
+            </div>
+            <div class="welcome-actions">
+                <button class="welcome-btn primary" onclick="showTutorial()">
+                    <i class="fas fa-play"></i> Start Tour
+                </button>
+                <button class="welcome-btn secondary" onclick="hideWelcomeMessage()">
+                    <i class="fas fa-forward"></i> Skip
+                </button>
+                <button class="welcome-btn secondary" onclick="hideWelcomeMessage()">
+                    <i class="fas fa-times"></i> Dismiss
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Quick Actions Panel -->
+    <div class="quick-actions">
+        <button class="quick-action-btn" title="Take Screenshot" onclick="takeScreenshot()">
+            <i class="fas fa-camera"></i>
+            <span class="quick-action-tooltip">Screenshot</span>
+        </button>
+        <button class="quick-action-btn" title="Share Tour" onclick="shareTour()">
+            <i class="fas fa-share-alt"></i>
+            <span class="quick-action-tooltip">Share</span>
+        </button>
+        <button class="quick-action-btn" title="Help & Support" onclick="showHelp()">
+            <i class="fas fa-question-circle"></i>
+            <span class="quick-action-tooltip">Help</span>
+        </button>
+    </div>
+
+
+    <!-- Core Module Scripts -->
+    <script src="core/feature-detection.js" defer></script>
+    <script src="core/resource-loader.js" defer></script>
+    <script src="core/enhanced-features.js" defer></script>
+    <script src="core/audio-system.js" defer></script>
+    <script src="core/scene-manager.js" defer></script>
+    <script src="core/ui-manager.js" defer></script>
+    <script src="core/marzipano-viewer.js" defer></script>
+    <script src="core/app-init.js" defer></script>
+        <script defer>
+            // Register Service Worker for speed/offline and handle updates
+            window.addEventListener('load', () => {
+                if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                    navigator.serviceWorker.register('./sw.js').then(reg => {
+                        if (reg.waiting) reg.waiting.postMessage('skipWaiting');
+                        reg.addEventListener('updatefound', () => {
+                            const sw = reg.installing;
+                            if (!sw) return;
+                            sw.addEventListener('statechange', () => {
+                                if (sw.state === 'installed' && navigator.serviceWorker.controller) {
+                                    // new version available; next reload will use it
+                                    console.info('New version ready. It will be used on next load.');
+                                }
+                            });
+                        });
+                    }).catch(() => {/* ignore */});
+                }
+            });
+        </script>
+</body>
+</html>
